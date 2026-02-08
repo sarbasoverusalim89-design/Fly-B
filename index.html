@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Fly BE | Brawl Town</title>
+
+<!-- Minecraft-шрифт -->
+<link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Minecraft', Arial, sans-serif;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #87CEEB, #32CD32);
+  color: white;
+  text-align: center;
+}
+
+/* Облака и солнце */
+.cloud, .sun {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation-timing-function: linear;
+}
+.cloud {
+  width: 120px; height: 60px;
+  background: white;
+  animation: floatClouds 60s linear infinite;
+}
+.sun {
+  width: 100px; height: 100px;
+  background: yellow;
+  top: 20px; left: 80%;
+  animation: floatSun 120s linear infinite;
+}
+@keyframes floatClouds {
+  0% {left: -200px;}
+  100% {left: 110%;}
+}
+@keyframes floatSun {
+  0% {top: 20px; left: 80%;}
+  50% {top: 25px; left: 20%;}
+  100% {top: 20px; left: 80%;}
+}
+
+/* Плавающие блоки */
+.block-float {
+  position: absolute;
+  width: 50px; height: 50px;
+  background: orange;
+  border: 2px solid #000;
+  border-radius: 4px;
+  animation: floatBlock linear infinite;
+}
+@keyframes floatBlock {
+  0% {transform: translateY(0) rotate(0deg);}
+  50% {transform: translateY(-20px) rotate(15deg);}
+  100% {transform: translateY(0) rotate(0deg);}
+}
+
+/* Контейнер */
+.container { max-width: 900px; margin: auto; padding: 20px; position: relative; z-index:2; }
+
+/* Заголовки */
+h1 { font-size:48px; text-shadow:4px 4px #000; animation: textBounce 2s infinite;}
+@keyframes textBounce {0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+/* Карточки */
+.card {
+  background: linear-gradient(to bottom right, #555, #111);
+  border-radius: 20px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 700px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.7);
+  transition: transform 0.3s;
+}
+.card:hover { transform: scale(1.02); }
+
+/* Кнопки */
+button {
+  font-family: 'Minecraft', Arial, sans-serif;
+  font-size: 20px;
+  padding: 18px 35px;
+  margin: 12px 0;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #00c6ff, #0072ff);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow:0 5px 10px rgba(0,0,0,0.5);
+}
+button:hover { transform: scale(1.1); box-shadow:0 0 20px #00ffff; }
+
+/* Роли */
+.roles { text-align:left; font-size:18px; line-height:1.6; }
+.roles span { display:inline-block; margin:5px 0; position:relative; cursor:pointer; }
+.roles span img { display:none; position:absolute; width:80px; top:-90px; left:50px; border-radius:10px; border:2px solid #000; }
+.roles span:hover img { display:block; }
+
+/* Слайдер карт */
+.slider { position:relative; width:100%; max-width:700px; margin:20px auto; overflow:hidden; border-radius:15px; }
+.slider img { width:100%; animation: slide 15s infinite; }
+@keyframes slide {0%{transform:translateX(0);}33%{transform:translateX(-100%);}66%{transform:translateX(-200%);}100%{transform:translateX(0);}
+
+/* Скрытые страницы */
+.page { display:none; }
+</style>
+</head>
+<body>
+
+<!-- Плавающие блоки -->
+<div class="block-float" style="top:150px; left:10%; animation-duration:8s;"></div>
+<div class="block-float" style="top:250px; left:60%; animation-duration:12s;"></div>
+<div class="block-float" style="top:400px; left:30%; animation-duration:10s;"></div>
+
+<!-- Облака и солнце -->
+<div class="cloud" style="top:50px; left:10%; width:150px;"></div>
+<div class="cloud" style="top:120px; left:50%; width:120px;"></div>
+<div class="sun"></div>
+
+<div class="container">
+
+<!-- Главная -->
+<div id="main" class="page" style="display:block;">
+<h1>Fly BE</h1>
+<div class="card">
+<button onclick="showPage('about')">Что за сервер?</button>
+<button onclick="showPage('roles')">Роли</button>
+<button onclick="window.open('https://t.me/Fly_BE1','_blank')">Телеграм канал</button>
+</div>
+</div>
+
+<!-- О сервере -->
+<div id="about" class="page">
+<div class="card">
+<h1>О сервере</h1>
+<div class="slider">
+<img src="https://i.imgur.com/2DhmtJ4.jpg">
+<img src="https://i.imgur.com/7yUvePI.jpg">
+<img src="https://i.imgur.com/ZcLLrkY.jpg">
+</div>
+<p style="font-size:20px;">
+Здравствуйте! Вы на проекте Бравл Таун 🥳<br>
+Здесь есть игры, моды, приятные игроки и общение 👍<br>
+Чат: @Fly_BE_Chat ⚡<br>
+Версия: 1.21.50 – 1.21.51
+</p>
+<button onclick="showPage('main')">Назад</button>
+</div>
+</div>
+
+<!-- Роли -->
+<div id="roles" class="page">
+<div class="card roles">
+<h1>Все роли</h1>
+
+<h2>Бравл Тауна</h2>
+<span>Поко — KING0BROH <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Шелли — CubikDuke254 <img src="https://i.imgur.com/7xl8PBl.png"></span><br>
+<span>Кольт — LeadDrop <img src="https://i.imgur.com/2dA7eJr.png"></span><br>
+<span>Брок — Ilagge <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Дэррил — Chlenelprimo241 <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Рико — Mspo228 <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Эдгар — Speedgun0295 <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Спайк — Fartuk15 <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Булл — FlameBand9551 <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Диномайк — TheMain <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Ворон — Eigdiv <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Барли — AJTREBOLD <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Эль Примо — zzcaua6378 <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Шериф Гавс — SweetGlobe <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Леон — BannerInk4621 <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Спраут — Elpoko2604 <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+
+<h2>Базар Тары</h2>
+<span>Тара — Cyanplayer4632 <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Джин <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Сэнди — ARASAKI145 <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Торговец Гейл <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Коварный Мортис <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Страж Рико <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Вор Эдгар <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+
+<h2>Джанг Таун</h2>
+<span>Мико — Мер <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Роза <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Банановый Кольт — BlearDay6325 <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Крокодил Бастер — Fedyarabota <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Коала Нита <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Воин Бо — Cyanplayer4632 <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Динозавр Леон — CreepeR2201216 <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Алли <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+<span>Мейси <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+
+<h2>Только для Единорога</h2>
+<span>Единорог — Diamong747 <img src="https://i.imgur.com/q2xCr6S.png"></span><br>
+
+<button onclick="showPage('main')">Назад</button>
+</div>
+</div>
+
+</div>
+
+<script>
+function showPage(page){
+  document.getElementById('main').style.display='none';
+  document.getElementById('about').style.display='none';
+  document.getElementById('roles').style.display='none';
+  document.getElementById(page).style.display='block';
+}
+</script>
+
+</body>
+</html>
